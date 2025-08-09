@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Monedas CLP</title>
+  <!-- Incluimos Tailwind CSS para un diseño sencillo y limpio -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Incluimos D3.js para la creación del gráfico -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-slate-800 text-slate-200 flex flex-col items-center p-8 font-sans">
+  
+  <div class="container max-w-xl mx-auto text-center mt-5">
+    <h1 class="text-3xl font-bold mb-6">Conversor de Monedas Nacional</h1>
+    <div class="bg-slate-700 rounded-2xl shadow-xl p-6">
+      <h2 class="text-2xl font-semibold mb-4 text-center">Pesos CLP</h2>
+      
+      <div class="mb-4">
+        <label for="clp-amount" class="block text-left mb-1">Ingrese el monto en CLP</label>
+        <input type="number"
+        class="w-full p-2 rounded-lg bg-slate-800 text-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-slate-300"
+        id="clp-amount" placeholder="Ej: 10000">
+      </div>
+      
+      <div class="mb-4">
+          <label class="block text-left mb-1">Moneda a convertir:</label>
+          <div class="relative">
+            <select
+            class="w-full pl-3 pr-8 py-2 rounded-lg bg-slate-800 bg-slate-800 text-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 transition duration-300 ease focus:shadow-md appearance-none cursor-pointer"
+            id="currency-select">
+              <option value="" disabled selected>Seleccione moneda</option>
+              <option value="dolar">Dólar</option>
+              <option value="euro">Euro</option>
+            </select>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor"
+              class="h-5 w-5 ml-1 absolute top-2.5 right-2.5 text-slate-400">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+            </svg>
+        </div>
+      </div>
+      
+      <button
+      class="bg-teal-500 hover:bg-teal-400 text-slate-200 font-bold py-2 px-4 rounded-lg w-full transition-colors duration-300"
+      id="convert-btn">Buscar</button>
+      
+      <!-- Contenedor para el resultado y mensajes de error -->
+      <div id="result-container" class="mt-4">
+        <p id="result-text" class="text-2xl font-bold text-teal-500"></p>
+        <p id="error-message" class="text-red-500 font-bold"></p>
+      </div>
+    </div>
+  </div>
+
+<!-- Contenedor para el gráfico -->
+<div id="chart-container" class="w-full max-w-4xl h-[32rem] mt-8 bg-slate-700 rounded-2xl p-6 shadow-xl"
+style="display: none;">
+  <h3 class="text-xl font-semibold mb-3 text-center">Historial últimos 10 días</h3>
+  <svg id="chart-svg" class="w-full h-full"></svg>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

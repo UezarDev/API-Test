@@ -1,0 +1,14 @@
+/* Estilos personalizados mínimos para el gráfico */
+.axis text {
+  fill: #ecf0f1;
+}
+
+.axis path, .axis line {
+  stroke: #ecf0f1;
+}
+
+.line-chart {
+  fill: none;
+  stroke: #00BBA7;
+  stroke-width: 2px;
+}
